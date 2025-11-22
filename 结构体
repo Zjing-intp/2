@@ -1,0 +1,45 @@
+#include "1.h"
+using namespace std;
+struct student {
+	string name;
+	int age;
+	double score;
+};
+struct teacher {
+	string name;
+	struct student st[5];//学生数组（5）个
+};
+string nameseed = "12345";
+void duiying(struct teacher t[], int len) {
+	for (int i = 0; i < len; i++) {
+		t[i].name = "teacher_";
+		t[i].name += nameseed[i];
+		for (int j = 0; j < 5; j++) {
+			t[i].st[j].name = "student_";
+			t[i].st[j].name += nameseed[j];//在其中的位置
+			t[i].st[j].score = 90;
+			t[i].st[j].age = 18;
+		}
+	}
+}
+void print(struct teacher t[], int len) {
+	for (int i = 0; i < len; i++) {
+		cout << "老师：" << t[i].name << endl;
+		for (int j = 0; j < 5; j++) {
+			cout << "学生：" << t[i].st[j].name 
+			 << "分数：" << t[i].st[j].score << endl;
+		}
+	}
+}
+int main()
+{
+	struct teacher t[3];
+	int len = sizeof(t) / sizeof(t[0]);
+	duiying(t, len);
+	print(t, len);
+
+
+
+
+	return 0;
+}
